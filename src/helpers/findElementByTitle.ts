@@ -5,7 +5,7 @@ export const findElementByTitle = (title: string) => {
   const matchingElements: HTMLLIElement[] = [];
 
   itemListElement.forEach((item) => {
-    if (item?.textContent?.includes(title)) {
+    if (item?.textContent?.toLowerCase().includes(title.toLowerCase())) {
       matchingElements.push(item as HTMLLIElement);
     }
   });
@@ -16,6 +16,6 @@ export const findElementByTitle = (title: string) => {
 
   for (let item of matchingElements) {
     item.classList.remove("hidden");
-    highlightText(item, title);
+    highlightText(item, title.toLowerCase());
   }
 };

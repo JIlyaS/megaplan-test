@@ -20,7 +20,7 @@ export const highlightText = (node: HTMLLIElement, title: string) => {
     if (node && !node.children.length) {
       const initText = node.textContent || "";
       let currentText = node.textContent || "";
-      let startIndex = currentText.indexOf(title);
+      let startIndex = currentText.toLowerCase().indexOf(title);
 
       if (startIndex !== -1) {
         let endIndex = startIndex + title.length;
